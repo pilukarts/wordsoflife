@@ -49,3 +49,25 @@ run('start(3)');assert.ok(run('(()=>{const b={x:125,y:330,vx:0,vy:-440};moveBubb
 console.log('PASS: 40 levels; random draws, persistent piles, matching-letter transfer, rack compartments, bounded physics, platforms, language-specific progress and navigation.');
 
 run('start(1)');assert.equal(run('bottleFloor(240)'),362);assert.equal(run('bottleFloor(100)'),414);assert.equal(run('balls.every(b=>Math.abs(b.x-240)>=45)'),true);run('stepPile(.025)');assert.equal(run('balls.every(b=>b.y<=bottleFloor(b.x))'),true);console.log('PASS: raised bottle bottom, clear central cradle and side piles.');
+
+for(const language of ['es','en']){
+ run(`lang='${language}';start(20)`);
+ assert.equal(run('phrasePool.length-phraseParts.length'),4);
+ const order=run('phraseOrder.join()');
+ run('chosen=[phraseParts.length];renderPhrase()');
+ assert.equal(run('phraseOrder.join()'),order,'Pool stays in place');
+ elements.get('phraseHint').onclick();
+ assert.equal(run('phrasePool[chosen[0]]'),run('phraseParts[0]'));
+ assert.equal(run('mistakes'),1);
+ run('chosen=phraseParts.map((_,i)=>i).reverse();renderPhrase()');
+ elements.get('phraseHint').onclick();
+ assert.equal(run('phrasePool[chosen[0]]'),run('phraseParts[0]'));
+ // Identical words can exchange tokens without changing the sentence.
+ run('chosen=phraseParts.map((_,i)=>i);for(let i=0;i<phraseParts.length;i++){let j=phraseParts.findIndex((w,k)=>k>i&&w===phraseParts[i]);if(j>=0){[chosen[i],chosen[j]]=[chosen[j],chosen[i]];break}};renderPhrase()');
+ elements.get('check').onclick();assert.equal(run('finished'),true);
+ assert.equal(run('score'),180);
+ assert.ok(elements.get('completeText').children.some(c=>c.href&&c.href.startsWith('https://')));
+ run('start(15);chosen=phraseParts.map((_,i)=>i);chosen[0]=phraseParts.length;renderPhrase()');
+ elements.get('check').onclick();assert.equal(run('finished'),false,'Distractor cannot replace correct word');
+}
+console.log('PASS: literary citations, distractors, stable word pool, hints, duplicate words and hint scoring in both languages.');
