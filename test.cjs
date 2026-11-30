@@ -23,3 +23,12 @@ run('start(5);chosen=phraseParts.map((_,i)=>i).reverse();renderPhrase()');elemen
 run('start(1);selected=word[hole];shoot();start(2)');drain();assert.equal(run('level'),2);assert.equal(run('round'),0);
 blocked=true;run('save()');assert.ok(elements.get('storageNotice').textContent);
 console.log('PASS: 40 levels, word trajectories, sentences, per-language persistence, wrong answers, navigation during flight, unavailable storage.');
+
+for(const n of [1,2,3]) {
+ run(`start(${n})`);
+ const result=run(`(()=>{const wall=vesselWidth(250);const b={x:240+wall.width-22,y:250,vx:400,vy:-10};moveBubble(b,.025);return {inside:b.x<=240+vesselWidth(b.y).width-21,vx:b.vx}})()`);
+ assert.equal(result.inside,true);assert.ok(result.vx<0);
+ run('selected=word[hole];angle=-.18;shoot()');drain();assert.equal(run('shot'),null);
+}
+run('start(3)');const bounce=run('(()=>{const b={x:125,y:330,vx:0,vy:-440};moveBubble(b,.025);return b.vy})()');assert.ok(bounce>0);
+console.log('PASS: three bottle shapes, wall reflections, platform rebound, and angled shots settle.');
