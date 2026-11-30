@@ -53,3 +53,9 @@ Validación de esta revisión: `node test.cjs` cubre los 40 niveles originales, 
 ## Entrada de Don Olé
 
 La bienvenida dura al menos ocho segundos, incluso con las imágenes en caché. Don Olé recorre la barra con seis poses de taconeo flamenco, un foco y un remate final antes de activar Jugar. El botón espera además a que las imágenes terminen de cargar. La preferencia de movimiento reducido muestra una pose quieta y conserva el tiempo de bienvenida.
+
+## Música de Suno
+
+La pista «¿Dónde Está mi Guitarra?» fue aportada por la propietaria como MP3 y se conserva sin cambios. Está incrustada en `index.html`, por lo que también funciona sin conexión. El archivo original se conserva en `assets/donde-esta-mi-guitarra.mp3`.
+
+Pulsa ♫ Activar música en la bienvenida para escucharla durante la entrada de Don Olé. Si no la has silenciado, Jugar también inicia la música mediante ese toque. En el juego, el botón ♪/♫ de la cabecera permite activar o silenciar, con volumen inicial suave y repetición de la pista. La preferencia de silencio se guarda. Al ocultar la pestaña, la música se pausa. La reproducción bloqueada muestra un aviso y deja seguir jugando. Los otros dos enlaces de Suno están pendientes de sus archivos de audio.

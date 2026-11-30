@@ -100,3 +100,37 @@ assert.equal(run('entranceProgress(20000,false)'),94,'Animation cannot finish be
 assert.equal(run('entranceProgress(20000,true)'),100,'A late image can release the ready state');
 assert.equal(run('entranceProgress(-1,true)'),0);
 console.log('PASS: eight-second flamenco entrance, cached assets, late images and elapsed-time clamping.');
+
+const embeddedAudio=html.match(/data:audio\/mpeg;base64,([^"\s]+)/);
+assert.ok(embeddedAudio,'Music is embedded for offline play');
+assert.deepEqual(Buffer.from(embeddedAudio[1],'base64'),fs.readFileSync('assets/donde-esta-mi-guitarra.mp3'),'Keep the supplied MP3 intact');
+const audioElement=elements.get('gameMusic');
+let playCalls=0;
+audioElement.paused=true;audioElement.ended=false;
+audioElement.play=()=>{playCalls++;audioElement.paused=false;return Promise.resolve()};
+audioElement.pause=()=>{audioElement.paused=true};
+(async()=>{
+ assert.equal(playCalls,0,'Music must not start before a user action');
+ run("lang='es';renderMusic()");
+ assert.match(elements.get('splashMusic').textContent,/Activar música/);
+ await run('toggleMusic()');
+ assert.equal(playCalls,1);assert.equal(audioElement.paused,false);
+ assert.equal(run('saved.music'),true);
+ assert.match(elements.get('splashMusic').textContent,/Silenciar música/);
+ run('toggleMusic()');
+ assert.equal(audioElement.paused,true);assert.equal(run('musicPreferred'),false);
+ assert.equal(run('saved.music'),false);
+ audioElement.play=()=>Promise.reject(Error('Playback blocked'));
+ await run('startMusic()');
+ assert.equal(run('musicBusy'),false);assert.ok(elements.get('musicNotice').textContent);
+ assert.equal(audioElement.paused,true);
+ let settlePlay;
+ audioElement.play=()=>new Promise(resolve=>{settlePlay=resolve});
+ const pendingPlay=run('startMusic()');
+ run('pauseMusic()');settlePlay();await pendingPlay;
+ assert.equal(run('musicPreferred'),false,'A pending play cannot undo a later mute');
+ assert.equal(audioElement.paused,true);
+ run("lang='en';renderMusic()");
+ assert.match(elements.get('splashMusic').textContent,/Play music/);
+ console.log('PASS: original MP3 preservation, user-activated music, mute preference, playback errors and rapid toggles.');
+})().catch(error=>{console.error(error);process.exitCode=1});
