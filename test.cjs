@@ -12,13 +12,13 @@ for(const language of ['es','en']){
  for(let n=1;n<=20;n++){
   run(`start(${n})`);
   if(n%5===0){run('chosen=phraseParts.map((_,i)=>i);renderPhrase();');elements.get('check').onclick();}
-  else for(let r=0;r<3;r++){run('selected=word[hole];shoot()');drain()}
+  else for(let r=0;r<3;r++){run('selected=word[hole];shoot()');drain();assert.equal(run('solved'),true);assert.equal(run('locked'),true);assert.equal(run('shot'),null);elements.get('continueWord').onclick()}
   assert.equal(run('finished'),true,`${language} level ${n} completes`);
   assert.ok(run(`progress()[${n}].score`)>0);
  }
  assert.equal(Object.keys(JSON.parse(storage['wordsoflife-v1'])[language]).length,20);
 }
-run("lang='es';start(1);selected='Z';shoot()");drain();assert.equal(run('round'),0);assert.equal(run('locked'),false);assert.equal(run('mistakes'),1);
+run("lang='es';start(1);selected='Z';shoot()");drain();assert.equal(run('round'),0);assert.equal(run('locked'),false);assert.equal(run('mistakes'),1);assert.equal(run('landed.letter'),'Z');
 run('start(5);chosen=phraseParts.map((_,i)=>i).reverse();renderPhrase()');elements.get('check').onclick();assert.equal(run('finished'),false);assert.equal(run('mistakes'),1);
 run('start(1);selected=word[hole];shoot();start(2)');drain();assert.equal(run('level'),2);assert.equal(run('round'),0);
 blocked=true;run('save()');assert.ok(elements.get('storageNotice').textContent);
