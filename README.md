@@ -49,3 +49,7 @@ La botella, la máquina morada y Don Olé de la referencia forman la pantalla do
 El escenario y los demás gráficos están incrustados en `index.html`; no requiere descargar imágenes por red. El archivo de `assets/` conserva el escenario para futuras ediciones. La botella jugable usa una forma ancha fija para coincidir con la ilustración; los obstáculos siguen aumentando según el nivel.
 
 Validación de esta revisión: `node test.cjs` cubre los 40 niveles originales, controles de idioma, selector de niveles, puntos sin duplicación y retos de los niveles 199 y 200. La comprobación visual en navegador y dispositivos táctiles sigue pendiente por las restricciones del entorno de previsualización.
+
+## Entrada de Don Olé
+
+La bienvenida dura al menos ocho segundos, incluso con las imágenes en caché. Don Olé recorre la barra con seis poses de taconeo flamenco, un foco y un remate final antes de activar Jugar. El botón espera además a que las imágenes terminen de cargar. La preferencia de movimiento reducido muestra una pose quieta y conserva el tiempo de bienvenida.

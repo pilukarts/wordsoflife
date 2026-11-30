@@ -91,3 +91,12 @@ for(const language of ['es','en']){
 run('start(1);solved=true;renderLetters()');
 assert.equal(elements.get('shoot').disabled,true,'Use Next word after a successful shot');
 console.log('PASS: illustrated language controls, level picker, live score, final chapter and solved-word launch state.');
+
+assert.equal(run('entranceProgress(0,true)'),0);
+assert.equal(run('entranceProgress(4000,true)'),50,'Cached assets still get a visible entrance');
+assert.ok(run('entranceProgress(7999,true)')<100,'Play must wait for the full entrance');
+assert.equal(run('entranceProgress(8000,true)'),100);
+assert.equal(run('entranceProgress(20000,false)'),94,'Animation cannot finish before assets settle');
+assert.equal(run('entranceProgress(20000,true)'),100,'A late image can release the ready state');
+assert.equal(run('entranceProgress(-1,true)'),0);
+console.log('PASS: eight-second flamenco entrance, cached assets, late images and elapsed-time clamping.');
