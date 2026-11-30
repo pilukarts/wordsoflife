@@ -41,3 +41,11 @@ Fuentes de los textos:
 - Shakespeare, *Hamlet*, IV, 5: https://www.folger.edu/explore/shakespeares-works/Hamlet/read/
 
 El español de Descartes y Shakespeare y el inglés de Machado y Cervantes son traducciones propias para este prototipo. La puntuación y las mayúsculas se ocultan al ordenar para no revelar posiciones; se restauran al acertar. La animación decorativa respeta la preferencia de movimiento reducido.
+
+## Pantalla ilustrada jugable
+
+La botella, la máquina morada y Don Olé de la referencia forman la pantalla donde se juega. Las bolas, las letras, las casillas, el nivel y los puntos se actualizan en directo. El cohete lanza y las flechas apuntan. ES/EN cambia el idioma, ? abre la ayuda y el libro abre los 200 niveles. Tocar a Don Olé muestra una pista. En móvil vertical hay controles grandes debajo de la ilustración.
+
+El escenario y los demás gráficos están incrustados en `index.html`; no requiere descargar imágenes por red. El archivo de `assets/` conserva el escenario para futuras ediciones. La botella jugable usa una forma ancha fija para coincidir con la ilustración; los obstáculos siguen aumentando según el nivel.
+
+Validación de esta revisión: `node test.cjs` cubre los 40 niveles originales, controles de idioma, selector de niveles, puntos sin duplicación y retos de los niveles 199 y 200. La comprobación visual en navegador y dispositivos táctiles sigue pendiente por las restricciones del entorno de previsualización.

@@ -71,3 +71,23 @@ for(const language of ['es','en']){
  elements.get('check').onclick();assert.equal(run('finished'),false,'Distractor cannot replace correct word');
 }
 console.log('PASS: literary citations, distractors, stable word pool, hints, duplicate words and hint scoring in both languages.');
+
+// The illustrated controls must drive the real game, rather than a static cover.
+run("$('levelPicker')");const picker=elements.get('levelPicker');
+picker.showModal=()=>{picker.open=true};picker.close=()=>{picker.open=false};
+elements.get('openLevels').onclick();assert.equal(picker.open,true);
+elements.get('closeLevels').onclick();assert.equal(picker.open,false);
+for(const language of ['es','en']){
+ elements.get(language==='es'?'stageEs':'stageEn').onclick();
+ assert.equal(run('lang'),language);assert.equal(run('level'),1);
+ run('saved[lang]={};start(1);score=100;renderLetters()');
+ assert.equal(Number(elements.get('stageScore').textContent),100,'Live score appears in header');
+ run('score=300;complete()');
+ assert.equal(Number(elements.get('stageScore').textContent),300,'Completed score is not counted twice');
+ run('start(199)');assert.equal(run('word.length>0'),true);
+ run('start(200);chosen=phraseParts.map((_,i)=>i);renderPhrase()');
+ elements.get('check').onclick();assert.equal(run('finished'),true);
+}
+run('start(1);solved=true;renderLetters()');
+assert.equal(elements.get('shoot').disabled,true,'Use Next word after a successful shot');
+console.log('PASS: illustrated language controls, level picker, live score, final chapter and solved-word launch state.');
