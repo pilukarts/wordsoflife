@@ -13,10 +13,10 @@ La palabra aparece debajo de la botella, en un soporte con una casilla por letra
 - La botella empieza con ocho bolas para que se vea el recipiente lleno de letras desde el principio. Estas bolas son parte de la mezcla; se comprueba la letra recién lanzada.
 - Las letras de lanzamiento se sortean mediante una bolsa guiada: entre una y cuatro letras distintas de la necesaria, seguidas de la correcta. Así el primer prototipo evita esperas interminables; no es un sorteo uniforme del alfabeto completo.
 - Las bolas acumuladas permanecen entre las tres palabras de un nivel. El recipiente se reinicia al comenzar otro nivel. No hay derrota por llenar el recipiente en esta versión.
-- 20 niveles por idioma: 24 palabras revisadas y reutilizadas, y cuatro frases originales para los niveles 5, 10, 15 y 20.
+- 20 niveles por idioma: 24 palabras revisadas y reutilizadas, y cuatro citas de escritores y filósofos para los niveles 5, 10, 15 y 20.
 - Tres formas de botella. Los niveles 1–2 no tienen obstáculos; desde el 3 hay dos plataformas de rebote, desde el 9 hay cuatro y desde el 14 hay seis.
 - Ratón o dedo para apuntar y lanzar. Teclado: Tab para enfocar el tablero o botón; flechas para apuntar, espacio para lanzar en el tablero. También hay botones de dirección.
-- Sin límite de tiempo, anuncios, cuentas, analítica ni peticiones de red.
+- Sin límite de tiempo, anuncios, cuentas, analítica ni peticiones de red durante el juego; las fuentes externas se abren voluntariamente.
 - El progreso se guarda por idioma en este navegador mediante localStorage. Si el almacenamiento está bloqueado, se puede seguir jugando. Cambiar de archivo, navegador o dispositivo puede crear una partida distinta.
 
 ## Comprobaciones
@@ -25,4 +25,19 @@ Ejecuta `node test.cjs` con Node.js instalado. Simula los 40 niveles, comprueba 
 
 ## Desarrollo futuro
 
-Probar el ritmo y la diversión antes de ampliar vocabulario, audio y contenidos. No incluye diccionario general ni paquetes nativos Android/iOS. Las futuras listas deben permitir su uso y distribución; las frases actuales son originales. El propietario puede decidir la licencia del proyecto antes de distribuirlo.
+Probar el ritmo y la diversión antes de ampliar vocabulario, audio y contenidos. No incluye diccionario general ni paquetes nativos Android/iOS. Las futuras listas deben permitir su uso y distribución; las citas históricas se atribuyen a su autor y obra; las traducciones propias están indicadas. El propietario puede decidir la licencia del proyecto antes de distribuirlo.
+
+## Retos literarios
+
+Los niveles 5, 10, 15 y 20 permiten construir citas de Descartes, Machado, Cervantes y Shakespeare. Las palabras aparecen como burbujas de colores dentro de un recipiente; al tocarlas pasan a los huecos de la frase. Se puede quitar cualquier palabra o deshacer. Los niveles 15 y 20 añaden dos y cuatro palabras sobrantes. No hay límite de tiempo.
+
+La pista conserva el comienzo correcto, retira el tramo equivocado y coloca la siguiente palabra. Cada pista o comprobación fallida resta 10 puntos de los 200 iniciales, con mínimo de 30. Las palabras repetidas son intercambiables. Al acertar se muestra la cita con puntuación, autor y enlace a la fuente. Los enlaces solo se abren si el jugador los pulsa.
+
+Fuentes de los textos:
+
+- Descartes, *Discurso del método*, IV: https://sourcebooks.fordham.edu/Mod/1637descartes-method-excerpts.asp
+- Machado, *Campos de Castilla*, Proverbios y cantares XXIX: https://cervantesvirtual.com/portales/antonio_machado/obra-visor/poesias-completas-1158024/html/613eab1d-2c06-4d6f-bb4f-453605cb6d5c_2.html
+- Cervantes, *Don Quijote*, II, 25: https://cvc.cervantes.es/literatura/conjuro_libros/introduccion.htm
+- Shakespeare, *Hamlet*, IV, 5: https://www.folger.edu/explore/shakespeares-works/Hamlet/read/
+
+El español de Descartes y Shakespeare y el inglés de Machado y Cervantes son traducciones propias para este prototipo. La puntuación y las mayúsculas se ocultan al ordenar para no revelar posiciones; se restauran al acertar. La animación decorativa respeta la preferencia de movimiento reducido.
