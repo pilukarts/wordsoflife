@@ -52,10 +52,26 @@ Validación de esta revisión: `node test.cjs` cubre los 40 niveles originales, 
 
 ## Entrada de Don Olé
 
-La bienvenida dura al menos ocho segundos, incluso con las imágenes en caché. Don Olé recorre la barra con seis poses de taconeo flamenco, un foco y un remate final antes de activar Jugar. El botón espera además a que las imágenes terminen de cargar. La preferencia de movimiento reducido muestra una pose quieta y conserva el tiempo de bienvenida.
+La bienvenida dura al menos catorce segundos, incluso con las imágenes en caché. Don Olé recorre la barra con seis poses de taconeo flamenco, un foco y un remate final antes de activar Jugar. El botón espera además a que las imágenes terminen de cargar. La preferencia de movimiento reducido muestra una pose quieta y conserva el tiempo de bienvenida.
 
 ## Música de Suno
 
 La pista «¿Dónde Está mi Guitarra?» fue aportada por la propietaria como MP3 y se conserva sin cambios. Está incrustada en `index.html`, por lo que también funciona sin conexión. El archivo original se conserva en `assets/donde-esta-mi-guitarra.mp3`.
 
-Pulsa ♫ Activar música en la bienvenida para escucharla durante la entrada de Don Olé. Si no la has silenciado, Jugar también inicia la música mediante ese toque. En el juego, el botón ♪/♫ de la cabecera permite activar o silenciar, con volumen inicial suave y repetición de la pista. La preferencia de silencio se guarda. Al ocultar la pestaña, la música se pausa. La reproducción bloqueada muestra un aviso y deja seguir jugando. Los otros dos enlaces de Suno están pendientes de sus archivos de audio.
+Pulsa ♫ Activar música en la bienvenida para escucharla durante la entrada de Don Olé. Si no la has silenciado, Jugar también inicia la música mediante ese toque. En el juego, el botón ♪/♫ de la cabecera permite activar o silenciar, con volumen inicial suave y repetición de la pista. La preferencia de silencio se guarda. Al ocultar la pestaña, la música se pausa. La reproducción bloqueada muestra un aviso y deja seguir jugando. Las pistas «¿Dónde Está mi Guitarra?» y «Bright Question Answer» se alternan al terminar; también puedes pasar de canción en la bienvenida.
+
+## Canicas, Ñ y comunidad
+
+Las bolas usan seis sprites originales de cristal con volumen. Las colisiones comparten la corrección de aspecto del dibujo; se comprueba su separación y se reserva el espacio del lanzador. Los tiros verticales tienen una leve variación física para no formar una columna en equilibrio. Se mantiene la caída y los rebotes naturales.
+
+Don Olé es el guiri inglés de botas verdes al que llamaron así porque solo decía «¡Olé!». Aprende jugando, con el jugador y Ñ, su asistente de letras. Los diálogos de ambos son guionizados.
+
+La bienvenida espera los recursos visuales y tiene una entrada mínima de 14 segundos (16 en 3G; 18 en 2G o ahorro de datos cuando el navegador informa de ello). El taconeo de Don Olé es más pausado y respeta movimiento reducido.
+
+El botón ★, o la puntuación, abre el club: ranking compartido por idioma, catálogo de skins en GBP y registro opcional con apodo, contraseña y código de recuperación. Puedes jugar sin cuenta. Publicar puntos requiere una acción expresa; después se guardan los nuevos mejores resultados. El servidor conserva el mejor resultado por nivel, valida valores y limita intentos. Es una clasificación casual: no acredita partidas para torneos competitivos ni premios.
+
+Servicio: https://wordsoflife-global-leaderboard.pilukartshop.chatgpt.site . El código del servicio y las migraciones se guardan en su repositorio de Sites. Las contraseñas se guardan con PBKDF2 y sal; los tokens de sesión y códigos de recuperación se guardan como hashes.
+
+Las compras están deshabilitadas hasta configurar Stripe. Los precios de los productos son £0.39, £0.79, £0.99, £1.99, £2.99 y £4.99. La confirmación de compra depende del webhook firmado de Stripe; el cliente no puede concederse una skin mediante el botón. Los torneos son una opción futura y no tienen cobros ni premios habilitados.
+
+Creación y contacto público: Maria del Pilar Rodriguez Castillejo · Pilukarts Studio · pilukartsstudio@gmail.com · https://pilukarts.github.io .

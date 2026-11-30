@@ -11,3 +11,7 @@ Editing brief: preserve the reference composition and character; remove all ball
 `don-ole-flamenco.webp` is a 3-column by 2-row transparent sprite sheet for the eight-second welcome entrance. Six equal cells contain heel stamps, alternating lifted boots, a cape turn and a raised-arm finale. It was generated from the owner's reference mascot, preserving the red O, hat, gloves, cape and green boots, then encoded as WebP. The complete sheet is embedded once in index.html and reused as the CSS background.
 
 `donde-esta-mi-guitarra.mp3` is the exact 60-second stereo MP3 supplied by the owner, titled «¿Dónde Está mi Guitarra?», created by the owner with Suno. Its bytes are preserved and embedded once in index.html. Source shared by the owner: https://suno.com/s/FmbM10orQoUKq4SL . Other shared songs, not yet integrated: https://suno.com/s/LpjsnGQUHbLgCEo0 and https://suno.com/s/Hk1DWC19ozsNUwdt .
+
+`glass-marbles.webp` is an original 3×2 sprite atlas of six volumetric crystal marbles, generated for this game. The supplied screenshot and the request for greater volume informed the brief; no proprietary game artwork is copied. Letters are drawn live over the spheres.
+
+`bright-question-answer.mp3` is the exact second MP3 supplied by the owner and is embedded once in the offline HTML. The two supplied songs alternate.

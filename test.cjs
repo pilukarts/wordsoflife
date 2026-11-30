@@ -24,6 +24,8 @@ for(const language of ['es','en']){
      if(run('solved'))assert.equal(run('balls.length'),before,'Matching ball transfers to rack');
      else {retained++;assert.equal(run('balls.length'),before+1,'Other letters stay in bottle');assert.equal(run('round'),r);}
      assert.equal(run('balls.every(b=>Number.isFinite(b.x)&&Number.isFinite(b.y)&&b.y>=68&&b.y<=414)'),true);
+     assert.equal(run('balls.every((a,i)=>balls.slice(i+1).every(b=>marbleDistance(a,b)>=2*BALL_RADIUS-.25))'),true,'Rendered marbles must not overlap after a shot: '+run('JSON.stringify({level,round,balls:balls.map(b=>({x:b.x,y:b.y})),gap:Math.min(...balls.flatMap((a,i)=>balls.slice(i+1).map(b=>marbleDistance(a,b))))})'));
+     assert.equal(run('balls.every(b=>marbleDistance(b,{x:240,y:404})>=BALL_RADIUS+LAUNCH_RADIUS-.25)'),true,'Resting marbles cannot cover the launch socket');
     }
     assert.equal(run('balls.length'),retained,'Pile survives between words');
     assert.equal(run('locked'),true);assert.equal(run('shot'),null);
@@ -93,13 +95,20 @@ assert.equal(elements.get('shoot').disabled,true,'Use Next word after a successf
 console.log('PASS: illustrated language controls, level picker, live score, final chapter and solved-word launch state.');
 
 assert.equal(run('entranceProgress(0,true)'),0);
-assert.equal(run('entranceProgress(4000,true)'),50,'Cached assets still get a visible entrance');
-assert.ok(run('entranceProgress(7999,true)')<100,'Play must wait for the full entrance');
-assert.equal(run('entranceProgress(8000,true)'),100);
+assert.equal(run('entranceProgress(7000,true)'),50,'Cached assets still get a visible entrance');
+assert.ok(run('entranceProgress(13999,true)')<100,'Play must wait for the full entrance');
+assert.equal(run('entranceProgress(14000,true)'),100);
 assert.equal(run('entranceProgress(20000,false)'),94,'Animation cannot finish before assets settle');
 assert.equal(run('entranceProgress(20000,true)'),100,'A late image can release the ready state');
 assert.equal(run('entranceProgress(-1,true)'),0);
-console.log('PASS: eight-second flamenco entrance, cached assets, late images and elapsed-time clamping.');
+console.log('PASS: connection-aware flamenco entrance, cached assets, late images and elapsed-time clamping.');
+assert.equal(run("entranceDuration({effectiveType:'2g'})"),18000);
+assert.equal(run("entranceDuration({effectiveType:'3g'})"),16000);
+assert.equal(run("entranceDuration({effectiveType:'4g'})"),14000);
+assert.equal(run('entranceProgress(14000,true,18000)<100'),true);
+assert.ok(html.includes('id="marbleAtlas"'),'Volumetric glass atlas is part of the offline game');
+const secondTrack=html.match(/<audio id="musicTrackB"[^>]+src="data:audio\/mpeg;base64,([^"\s]+)/);
+assert.deepEqual(Buffer.from(secondTrack[1],'base64'),fs.readFileSync('assets/bright-question-answer.mp3'),'Keep the second supplied song intact');
 
 const embeddedAudio=html.match(/data:audio\/mpeg;base64,([^"\s]+)/);
 assert.ok(embeddedAudio,'Music is embedded for offline play');
@@ -132,5 +141,8 @@ audioElement.pause=()=>{audioElement.paused=true};
  assert.equal(audioElement.paused,true);
  run("lang='en';renderMusic()");
  assert.match(elements.get('splashMusic').textContent,/Play music/);
- console.log('PASS: original MP3 preservation, user-activated music, mute preference, playback errors and rapid toggles.');
+ audioElement.play=()=>{audioElement.paused=false;return Promise.resolve()};
+ run('currentTrack=0');await run('advanceMusic()');assert.equal(run('currentTrack'),1);assert.match(elements.get('musicCredit').textContent,/Bright Question Answer/);
+ await run('advanceMusic()');assert.equal(run('currentTrack'),0);assert.match(elements.get('musicCredit').textContent,/Guitarra/);
+ console.log('PASS: original MP3 preservation, user-activated music, mute preference, playback errors, rapid toggles and alternating songs.');
 })().catch(error=>{console.error(error);process.exitCode=1});
