@@ -1,25 +1,26 @@
 # Words of Life
 
-Prototipo de un juego de burbujas y vocabulario para niños y adultos. Elige español o inglés, selecciona la letra que falta, apunta al hueco y lanza. Cada quinto nivel propone ordenar una frase original.
+Prototipo de un juego de botellas y letras para niños y adultos, en español e inglés.
 
 ## Probar en Chromebook, móvil o PC
 
-Descarga `index.html` y ábrelo con Chrome. El juego está contenido en ese único archivo: no necesita instalar paquetes, crear cuentas ni conectarse a un servidor. También puede alojarse en cualquier servicio de páginas estáticas.
+Descarga `index.html` y ábrelo con Chrome. Todo el juego está en ese archivo, sin instalaciones ni dependencias.
 
-- 20 niveles por idioma; 24 palabras revisadas por idioma, reutilizadas entre niveles, y cuatro frases originales por idioma.
-- Ratón y pantalla táctil: apunta y toca el tablero para lanzar. También puedes usar el botón Lanzar.
-- Teclado: Tab para elegir una letra y enfocar el tablero; flechas izquierda/derecha para apuntar y espacio para lanzar.
-- Tres recipientes con paredes que reflejan los disparos. Los niveles 1–2 son sencillos; desde el nivel 3 hay plataformas de rebote, desde el 9 hay cuatro y desde el 14 hay seis. La guía de trayectoria se acorta al avanzar. Las letras completadas permanecen hasta pulsar Siguiente palabra.
-- Sin límite de tiempo. Todos los niveles están disponibles para explorar.
-- El progreso y la mejor puntuación se guardan con localStorage, por idioma y solo en ese navegador. Si el almacenamiento está bloqueado, se puede seguir jugando. Abrir el archivo en otra ubicación u otro dispositivo puede crear una partida distinta.
-- Sin anuncios, analítica, bibliotecas externas ni peticiones de red.
+La palabra aparece debajo de la botella, en un soporte con una casilla por letra. Una casilla está vacía. Apunta y pulsa **Lanzar letra al azar**: una bola sube desde abajo, rebota y cae con gravedad. Las letras que no corresponden al hueco permanecen en la botella y se amontonan. La letra correcta pasa a su casilla y se ilumina. Pulsa **Siguiente palabra** cuando quieras continuar.
+
+- La botella empieza con ocho bolas para que se vea el recipiente lleno de letras desde el principio. Estas bolas son parte de la mezcla; se comprueba la letra recién lanzada.
+- Las letras de lanzamiento se sortean mediante una bolsa guiada: entre una y cuatro letras distintas de la necesaria, seguidas de la correcta. Así el primer prototipo evita esperas interminables; no es un sorteo uniforme del alfabeto completo.
+- Las bolas acumuladas permanecen entre las tres palabras de un nivel. El recipiente se reinicia al comenzar otro nivel. No hay derrota por llenar el recipiente en esta versión.
+- 20 niveles por idioma: 24 palabras revisadas y reutilizadas, y cuatro frases originales para los niveles 5, 10, 15 y 20.
+- Tres formas de botella. Los niveles 1–2 no tienen obstáculos; desde el 3 hay dos plataformas de rebote, desde el 9 hay cuatro y desde el 14 hay seis.
+- Ratón o dedo para apuntar y lanzar. Teclado: Tab para enfocar el tablero o botón; flechas para apuntar, espacio para lanzar en el tablero. También hay botones de dirección.
+- Sin límite de tiempo, anuncios, cuentas, analítica ni peticiones de red.
+- El progreso se guarda por idioma en este navegador mediante localStorage. Si el almacenamiento está bloqueado, se puede seguir jugando. Cambiar de archivo, navegador o dispositivo puede crear una partida distinta.
 
 ## Comprobaciones
 
-Con Node.js instalado, ejecuta `node test.cjs`. Comprueba que se pueden terminar los 20 niveles de ambos idiomas, las trayectorias de los disparos, las frases, los errores, el guardado y el cambio de nivel durante un disparo. Estas pruebas usan una simulación del navegador y no sustituyen las pruebas visuales y táctiles en dispositivos reales.
+Ejecuta `node test.cjs` con Node.js instalado. Simula los 40 niveles, comprueba que llega la letra necesaria, que las demás permanecen en la botella, que la letra acertada pasa al soporte, la física dentro de los límites, los obstáculos, el guardado y la navegación durante un lanzamiento. Las pruebas usan una simulación del navegador; queda verificar el aspecto y los controles táctiles en dispositivos reales.
 
-## Próximos pasos
+## Desarrollo futuro
 
-Esta versión comprueba la mecánica de completar una palabra con una burbuja. Todavía no incluye el tablero completo de letras conectadas tipo Puzzle Bobble, un diccionario general, audio ni paquetes nativos Android/iOS. Conviene probar la diversión y la facilidad de uso antes de ampliar el contenido y preparar las versiones de las tiendas. Las futuras listas de vocabulario deben permitir su uso y distribución; las frases actuales son originales.
-
-No se ha añadido una licencia general al repositorio: su propietario puede decidirla antes de distribuir el proyecto.
+Probar el ritmo y la diversión antes de ampliar vocabulario, audio y contenidos. No incluye diccionario general ni paquetes nativos Android/iOS. Las futuras listas deben permitir su uso y distribución; las frases actuales son originales. El propietario puede decidir la licencia del proyecto antes de distribuirlo.
