@@ -1,12 +1,14 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const html=fs.readFileSync('index.html','utf8');
-const elements=new Map();const drawing=new Proxy({}, {get:()=>()=>{}});
+const elements=new Map();const drawing=new Proxy({}, {get:(_,key)=>key==='createRadialGradient'||key==='createLinearGradient'?()=>({addColorStop(){}}):()=>{}});
 function element(){return {value:'',textContent:'',disabled:false,classList:{add(){},remove(){},toggle(){}},children:[],setAttribute(){},replaceChildren(){this.children=[]},append(x){this.children.push(x)},addEventListener(){},getContext(){return drawing}}}
 const pending=[];let storage={};let blocked=false;
 const context=vm.createContext({document:{documentElement:{},getElementById(id){if(!elements.has(id))elements.set(id,element());return elements.get(id)},createElement:element},localStorage:{getItem:k=>storage[k],setItem(k,v){if(blocked)throw Error('blocked');storage[k]=v}},performance:{now:()=>0},requestAnimationFrame:fn=>pending.push(fn),setTimeout:fn=>{pending.push(fn);return 1},clearTimeout:()=>{pending.length=0},console});
 vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],context);
 const run=code=>vm.runInContext(code,context);
-let now=0;function drain(){let steps=0;while(pending.length){assert.ok(steps++<2000,'Animation must settle');pending.shift()(now+=16)}}
+// The canvas renderer ran at startup; simulate physics without redrawing each test frame.
+run('draw=()=>{}');
+let now=0;function drain(){let steps=0;while(pending.length){assert.ok(steps++<2000,'Animation must settle');pending.shift()(now+=25)}}
 for(const language of ['es','en']){
  run(`lang='${language}';translate();`);
  for(let n=1;n<=20;n++){
@@ -45,3 +47,5 @@ for(const n of [1,2,3]){
 }
 run('start(3)');assert.ok(run('(()=>{const b={x:125,y:330,vx:0,vy:-440};moveBubble(b,.025);return b.vy})()')>0);
 console.log('PASS: 40 levels; random draws, persistent piles, matching-letter transfer, rack compartments, bounded physics, platforms, language-specific progress and navigation.');
+
+run('start(1)');assert.equal(run('bottleFloor(240)'),362);assert.equal(run('bottleFloor(100)'),414);assert.equal(run('balls.every(b=>Math.abs(b.x-240)>=45)'),true);run('stepPile(.025)');assert.equal(run('balls.every(b=>b.y<=bottleFloor(b.x))'),true);console.log('PASS: raised bottle bottom, clear central cradle and side piles.');

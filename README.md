@@ -6,6 +6,8 @@ Prototipo de un juego de botellas y letras para niños y adultos, en español e 
 
 Descarga `index.html` y ábrelo con Chrome. Todo el juego está en ese archivo, sin instalaciones ni dependencias.
 
+El fondo tiene una elevación central que sirve de apoyo a la bola de lanzamiento; las demás bolas se acumulan a los lados.
+
 La palabra aparece debajo de la botella, en un soporte con una casilla por letra. Una casilla está vacía. Apunta y pulsa **Lanzar letra al azar**: una bola sube desde abajo, rebota y cae con gravedad. Las letras que no corresponden al hueco permanecen en la botella y se amontonan. La letra correcta pasa a su casilla y se ilumina. Pulsa **Siguiente palabra** cuando quieras continuar.
 
 - La botella empieza con ocho bolas para que se vea el recipiente lleno de letras desde el principio. Estas bolas son parte de la mezcla; se comprueba la letra recién lanzada.
