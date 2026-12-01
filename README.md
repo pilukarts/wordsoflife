@@ -79,3 +79,7 @@ Creación y contacto público: Maria del Pilar Rodriguez Castillejo · Pilukarts
 ## Película de bienvenida
 
 Jugar abre la película de 20 segundos suministrada (`assets/don-ole-intro.mp4`), con sonido original y controles. El archivo largo incluye la entrada del primer vídeo. La música se pausa durante la película. Al terminar, pulsar Saltar y jugar o Escape se entra en el juego y se restaura la preferencia musical. Si la reproducción se bloquea, los controles permiten iniciarla; si falla la carga, se puede saltar. El vídeo se descarga solo al abrirlo.
+
+## Tarjetas con Ñ
+
+Cada tres niveles, al pulsar Siguiente, aparece un reto opcional sin tiempo ni penalización. Se puede abrir también desde «Retos / Challenges». Hay tres dificultades guardadas localmente y 30 tarjetas originales en total, con gramática española e inglesa, traducción, orden de palabras, poesía y canciones breves en texto. El idioma sigue el del juego. Las pistas y la explicación ayudan a reintentar; Saltar o Escape continúa la partida. Ñ aparece más despacio (2 segundos) y sigue visible durante los lanzamientos hasta cambiar de palabra o nivel.

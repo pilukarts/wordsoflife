@@ -200,7 +200,7 @@ function summonEnye(text){
  const stage=$('arcadeStage').getBoundingClientRect(),box=avatar.getBoundingClientRect();
  const x=stage.left+stage.width*.852-(box.left+box.width/2),y=stage.top+stage.height*.724-(box.top+box.height/2);
  for(const animation of avatar.getAnimations())animation.cancel();
- avatar.animate([{opacity:0,transform:'translate('+x+'px,'+y+'px) rotate(-20deg) scale(.12)'},{opacity:1,transform:'translate('+(x*.35)+'px,'+(y*.15)+'px) rotate(10deg) scale(1.12)',offset:.65},{opacity:1,transform:'translate(0,0) rotate(0) scale(1)'}],{duration:1100,easing:'cubic-bezier(.16,.8,.25,1)'});
+ avatar.animate([{opacity:0,transform:'translate('+x+'px,'+y+'px) rotate(-20deg) scale(.12)'},{opacity:1,transform:'translate('+(x*.35)+'px,'+(y*.15)+'px) rotate(10deg) scale(1.12)',offset:.65},{opacity:1,transform:'translate(0,0) rotate(0) scale(1)'}],{duration:2000,easing:'cubic-bezier(.16,.8,.25,1)'});
 }
 
 function oleSays(key,values={}){
@@ -210,7 +210,7 @@ function oleSays(key,values={}){
  if(typeof bubble.animate==='function'&&!(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches))bubble.animate([{transform:'scale(.92)',opacity:.4},{transform:'scale(1)',opacity:1}],{duration:240,easing:'ease-out'});
  $('oleHint').textContent=OLE_COPY[lang][level%5===0?'phraseHint':'hint'];
  $('oleHint').disabled=finished;const helper=lang==='es'?{ready:'Soy Ñ. Don Olé necesita nuestra ayuda: mira la pista y encuentra la letra que falta.',draw:'Una bola cada vez, Don Olé. ¡Vamos a mirar bien su letra!',again:'Tranquilo, Don Olé. Esa se queda dentro; la próxima puede ser la buena.',hit:'¡Muy bien! Don Olé acaba de aprender una palabra contigo.',win:'¡Equipo completo! Don Olé, nuestro jugador y yo.'}:{ready:'I’m Ñ. Help Don Olé learn: read the clue and find the missing letter.',draw:'One ball at a time, Don Olé. Look closely at its letter!',again:'Easy, Don Olé. That one stays inside. Let’s try another.',hit:'Well done! Don Olé learned a word with your help.',win:'What a team: Don Olé, you and me!'};$('enyeSpeech').textContent=helper[key]||(level%5===0?(lang==='es'?'Mira las palabras y coloca la frase en orden. Yo te ayudo con las pistas.':'Look at the words and put the sentence in order. I can help with a hint.'):(lang==='es'?'Mira la pista y encuentra la letra que falta.':'Read the clue and find the missing letter.'));
- if(key==='again')summonEnye($('enyeSpeech').textContent);else if(key==='ready'||key==='draw')dismissEnye();
+ if(key==='again'&&!$('enyeHelp').classList.contains('enye-visible'))summonEnye($('enyeSpeech').textContent);else if(key==='ready')summonEnye($('enyeSpeech').textContent);
 }
 function oleHint(){
  if(finished)return;
@@ -534,4 +534,4 @@ function initSplash(){
  frame=requestAnimationFrame(advance);
 }
 if(typeof $('splash').showModal==='function')initSplash();
-</script></body></html>
+</script><script src="assets/lessons.js"></script></body></html>
