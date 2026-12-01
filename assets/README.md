@@ -15,3 +15,5 @@ Editing brief: preserve the reference composition and character; remove all ball
 `glass-marbles.webp` is an original 3×2 sprite atlas of six volumetric crystal marbles, generated for this game. The supplied screenshot and the request for greater volume informed the brief; no proprietary game artwork is copied. Letters are drawn live over the spheres.
 
 `bright-question-answer.mp3` is the exact second MP3 supplied by the owner and is embedded once in the offline HTML. The two supplied songs alternate.
+
+`enye-helper.png` is the golden Ñ companion cut out and redrawn from the owner's supplied reference. It is embedded in index.html. On a wrong letter or a hint, Ñ flies from Don Olé's central hole to her hint position; reduced motion uses a static appearance. Don Olé remains the muddled English visitor in green boots, learning with the player and Ñ.
