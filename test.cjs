@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const html=fs.readFileSync('index.html','utf8');
 const elements=new Map();const drawing=new Proxy({}, {get:(_,key)=>key==='createRadialGradient'||key==='createLinearGradient'?()=>({addColorStop(){}}):()=>{}});
-function element(){return {value:'',textContent:'',disabled:false,classList:{add(){},remove(){},toggle(){}},children:[],setAttribute(){},replaceChildren(){this.children=[]},append(x){this.children.push(x)},addEventListener(){},getContext(){return drawing}}}
+function element(){return {value:'',textContent:'',disabled:false,classList:{values:new Set(),add(x){this.values.add(x)},remove(x){this.values.delete(x)},toggle(x){this.values.has(x)?this.values.delete(x):this.values.add(x)},contains(x){return this.values.has(x)}},children:[],setAttribute(){},replaceChildren(){this.children=[]},append(x){this.children.push(x)},addEventListener(){},getContext(){return drawing}}}
 const pending=[];let storage={};let blocked=false;
 const context=vm.createContext({document:{documentElement:{},getElementById(id){if(!elements.has(id))elements.set(id,element());return elements.get(id)},createElement:element},localStorage:{getItem:k=>storage[k],setItem(k,v){if(blocked)throw Error('blocked');storage[k]=v}},performance:{now:()=>0},requestAnimationFrame:fn=>pending.push(fn),setTimeout:fn=>{pending.push(fn);return 1},clearTimeout:()=>{pending.length=0},console});
 vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],context);
