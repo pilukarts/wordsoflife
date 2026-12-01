@@ -75,3 +75,7 @@ Servicio: https://wordsoflife-global-leaderboard.pilukartshop.chatgpt.site . El 
 Las compras están deshabilitadas hasta configurar Stripe. Los precios de los productos son £0.39, £0.79, £0.99, £1.99, £2.99 y £4.99. La confirmación de compra depende del webhook firmado de Stripe; el cliente no puede concederse una skin mediante el botón. Los torneos son una opción futura y no tienen cobros ni premios habilitados.
 
 Creación y contacto público: Maria del Pilar Rodriguez Castillejo · Pilukarts Studio · pilukartsstudio@gmail.com · https://pilukarts.github.io .
+
+## Película de bienvenida
+
+Jugar abre la película de 20 segundos suministrada (`assets/don-ole-intro.mp4`), con sonido original y controles. El archivo largo incluye la entrada del primer vídeo. La música se pausa durante la película. Al terminar, pulsar Saltar y jugar o Escape se entra en el juego y se restaura la preferencia musical. Si la reproducción se bloquea, los controles permiten iniciarla; si falla la carga, se puede saltar. El vídeo se descarga solo al abrirlo.
