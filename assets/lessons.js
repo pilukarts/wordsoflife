@@ -63,6 +63,16 @@ en:[
 ]
 };
 const style=document.createElement('style');style.textContent=`.lesson{width:min(560px,94vw);max-height:90dvh;overflow:auto;border:2px solid #dfb65d;border-radius:24px;padding:24px;background:linear-gradient(145deg,#fff8df,#f2eaff);color:#282047}.lesson::backdrop{background:#160c2bd9}.lesson h2{font:30px Georgia,serif;margin:12px 0}.lesson p{white-space:pre-line}.lesson-options{display:grid;gap:12px;margin:20px 0}.lesson .btn{min-height:48px;white-space:normal}.lesson-actions{display:flex;gap:12px;flex-wrap:wrap}.lesson label{display:block;margin:12px 0}.lesson #lessonFeedback{min-height:3em}.lesson-launch{margin:12px}.lesson-companion{display:flex;align-items:center;gap:12px}.lesson-companion img{width:76px;height:76px;object-fit:contain}.lesson select{max-width:100%}`;document.head.append(style);
+// The welcome speech needs its own row, rather than a narrow overlay on a height-scaled image.
+style.textContent+=`
+.splash{justify-content:flex-start;padding:16px;gap:14px}
+.splash .splash-scene{width:min(680px,100%);min-width:0;aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;gap:10px;flex-shrink:0}
+.splash .splash-art{width:100%;height:auto;max-height:26dvh;object-fit:contain}
+.splash .splash-speech{position:static;inset:auto;width:100%;max-width:600px;margin:0;padding:12px 18px;font-size:18px!important;line-height:1.45;overflow-wrap:normal;word-break:normal;text-align:center}
+.splash .splash-speech:after{display:none}
+.splash .splash-card{width:min(990px,100%);min-width:0}
+@media(max-width:600px){.splash{padding:10px}.splash .splash-speech{font-size:16px!important;padding:10px 14px}.splash .splash-card{grid-template-columns:minmax(0,1fr)}.splash .splash-languages{grid-column:1;grid-row:auto;justify-content:center}.splash .loading-route{grid-column:1;grid-row:auto}.splash .splash-card #loadingStatus,.splash .splash-card #playGame{grid-column:1;grid-row:auto;text-align:center;max-width:100%}.splash .splash-music{grid-column:1;grid-row:auto}}
+`;
 // Keep phrase words readable and easy to tap at every stage size.
 style.textContent+=`
 .arcade-stage #phraseMode{font-size:16px;padding:12px}
