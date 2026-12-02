@@ -1,5 +1,19 @@
 // Original bilingual exercises. No timers, points or penalties.
 (()=>{
+// A short, soft bleat, activated by an answer tap and respecting music mute.
+let bleatAudio;
+function meh(){
+ if(!musicPreferred)return;
+ const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+ try{
+  bleatAudio=bleatAudio||new Audio();
+  const play=()=>{if(!musicPreferred)return;const t=bleatAudio.currentTime,voice=bleatAudio.createOscillator(),volume=bleatAudio.createGain(),filter=bleatAudio.createBiquadFilter();
+   voice.type='sawtooth';voice.frequency.setValueAtTime(210,t);voice.frequency.linearRampToValueAtTime(160,t+.16);voice.frequency.linearRampToValueAtTime(185,t+.28);voice.frequency.linearRampToValueAtTime(125,t+.55);
+   filter.type='lowpass';filter.frequency.value=700;volume.gain.setValueAtTime(0,t);volume.gain.linearRampToValueAtTime(.045,t+.03);volume.gain.setValueAtTime(.035,t+.35);volume.gain.linearRampToValueAtTime(0,t+.6);
+   voice.connect(filter);filter.connect(volume);volume.connect(bleatAudio.destination);voice.onended=()=>{voice.disconnect();filter.disconnect();volume.disconnect()};voice.start(t);voice.stop(t+.62)};
+  if(bleatAudio.state==='suspended')void bleatAudio.resume().then(play).catch(()=>{});else play();
+ }catch{}
+}
 const cards={
 es:[
 [
@@ -49,6 +63,20 @@ en:[
 ]
 };
 const style=document.createElement('style');style.textContent=`.lesson{width:min(560px,94vw);max-height:90dvh;overflow:auto;border:2px solid #dfb65d;border-radius:24px;padding:24px;background:linear-gradient(145deg,#fff8df,#f2eaff);color:#282047}.lesson::backdrop{background:#160c2bd9}.lesson h2{font:30px Georgia,serif;margin:12px 0}.lesson p{white-space:pre-line}.lesson-options{display:grid;gap:12px;margin:20px 0}.lesson .btn{min-height:48px;white-space:normal}.lesson-actions{display:flex;gap:12px;flex-wrap:wrap}.lesson label{display:block;margin:12px 0}.lesson #lessonFeedback{min-height:3em}.lesson-launch{margin:12px}.lesson-companion{display:flex;align-items:center;gap:12px}.lesson-companion img{width:76px;height:76px;object-fit:contain}.lesson select{max-width:100%}`;document.head.append(style);
+// Keep phrase words readable and easy to tap at every stage size.
+style.textContent+=`
+.arcade-stage #phraseMode{font-size:16px;padding:12px}
+.arcade-stage #phraseMode h3{font-size:20px;line-height:1.3}
+.arcade-stage #phraseMode .small,.arcade-stage #phraseMode .eyebrow{font-size:13px;line-height:1.45}
+.arcade-stage #phraseMode .tokens{gap:8px;flex-wrap:wrap;align-content:flex-start}
+.arcade-stage #phraseMode .word-orb,.arcade-stage #phraseMode .answer .btn{border-radius:10px;font-size:18px;line-height:1.35;font-weight:750;min-width:48px;min-height:48px;height:auto;padding:10px 14px;max-width:100%;overflow-wrap:anywhere;animation:none}
+.arcade-stage #phraseMode .answer{padding:10px;min-height:68px;gap:8px;border-radius:12px;background:#fff5db}
+.arcade-stage #phraseMode .answer .btn{color:#201746;background:#fffdf4;border:2px solid #b5944d}
+.arcade-stage #phraseMode .phrase-slot{min-width:48px;width:auto;min-height:48px;height:auto;padding:8px;border-radius:10px;font-size:16px}
+.arcade-stage #phraseMode .controls{gap:8px;flex-wrap:wrap;padding:8px 0}
+.arcade-stage #phraseMode .controls .btn{font-size:16px;min-height:48px;padding:10px 12px}
+@media(max-width:1000px){.arcade-stage #phraseMode{left:5%;width:90%;top:15%;height:80%;padding:12px}}
+`;
 const dialog=document.createElement('dialog');dialog.className='lesson';dialog.setAttribute('aria-labelledby','lessonTitle');dialog.innerHTML=`<div class="lesson-companion"><img id="lessonEnye" alt="Ñ"><strong id="lessonWelcome"></strong></div><h2 id="lessonTitle"></h2><label id="lessonLabel" for="lessonDifficulty"></label><select id="lessonDifficulty"><option value="0"></option><option value="1"></option><option value="2"></option></select><p id="lessonQuestion"></p><div class="lesson-options" id="lessonOptions"></div><p id="lessonFeedback" role="status" aria-live="polite"></p><div class="lesson-actions"><button class="btn" id="lessonHint"></button><button class="btn primary" id="lessonContinue"></button></div>`;document.body.append(dialog);
 const el=id=>document.getElementById(id);
 el('lessonEnye').src=el('enyeAvatar').src;
@@ -62,13 +90,15 @@ function render(){
  [...el('lessonDifficulty').options].forEach((option,i)=>option.textContent=text.tiers[i]);el('lessonQuestion').textContent=card[1];el('lessonFeedback').textContent=text.intro;el('lessonHint').textContent=text.hint;el('lessonContinue').textContent=text.skip;
  el('lessonOptions').replaceChildren();
  const order=Math.random()<.5?[0,1]:[1,0];
- for(const index of order){const button=document.createElement('button');button.className='btn';button.textContent=card[2][index];button.onclick=()=>{el('lessonFeedback').textContent=(index===0?text.right:text.wrong)+card[3];if(index===0){for(const option of el('lessonOptions').children)option.disabled=true;el('lessonContinue').textContent=text.continue}};el('lessonOptions').append(button)}
+ for(const index of order){const button=document.createElement('button');button.className='btn';button.textContent=card[2][index];button.onclick=()=>{el('lessonFeedback').textContent=(index===0?text.right:'¡Meeeh! '+text.wrong)+card[3];if(index!==0)meh();if(index===0){for(const option of el('lessonOptions').children)option.disabled=true;el('lessonContinue').textContent=text.continue}};el('lessonOptions').append(button)}
 }
 function open(next=null){if(dialog.open)return;pendingNext=next;returnFocus=document.activeElement;render();dialog.showModal();el('lessonDifficulty').focus()}
 function finish(){dialog.close()}
 dialog.addEventListener('close',()=>{const next=pendingNext;pendingNext=null;if(next)next();else if(returnFocus?.isConnected)returnFocus.focus()});
 el('lessonContinue').onclick=finish;el('lessonHint').onclick=()=>el('lessonFeedback').textContent='Ñ: '+card[3];el('lessonDifficulty').onchange=()=>{difficulty=Number(el('lessonDifficulty').value);try{localStorage.setItem('wordsoflife-lesson-difficulty',String(difficulty))}catch{}render()};
 launch.onclick=()=>open();
+const check=el('check'),checkPhrase=check.onclick;
+check.onclick=()=>{const attempt=!finished&&chosen.length===phraseParts.length;checkPhrase();if(attempt&&!finished){meh();el('message').textContent='¡Meeeh! '+el('message').textContent}};
 const next=el('next'),advance=next.onclick;
 next.onclick=()=>{if(finished&&level%3===0&&level<TOTAL_LEVELS)open(()=>advance());else advance()};
 })();
