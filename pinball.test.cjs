@@ -9,3 +9,6 @@ console.log('PASS: 48 bilingual stages, finite bounded physics, collection, retr
 
 for(let level=0;level<TOTAL;level++){const s=create(level);for(let attempt=0;attempt<50&&!s.won;attempt++){launch(s);for(let frame=0;frame<3000&&s.ball;frame++){s.left=frame%53<38;s.right=frame%41<29;step(s,1/60)}}assert.ok(s.won,'Stage '+(level+1)+' must be reachable with flipper input')}
 console.log('PASS: all 24 stages completed with simulated flipper input.');
+const impact=create(0);impact.ball={x:77,y:225,vx:200,vy:0,r:10};step(impact,1/60);assert.ok(impact.events.includes('bumper'));assert.ok(impact.bumpers[0].flash>0);step(impact,.05);assert.ok(impact.events.length<=20);
+const shot=create(0);launch(shot);assert.ok(shot.events.includes('launch'));shot.ball={x:200,y:100,vx:0,vy:0,r:10};step(shot,1/60);assert.ok(shot.events.includes('win'));
+console.log('PASS: collision lights and audio events, launch and collection feedback.');
