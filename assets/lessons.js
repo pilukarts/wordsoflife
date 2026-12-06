@@ -112,3 +112,6 @@ check.onclick=()=>{const attempt=!finished&&chosen.length===phraseParts.length;c
 const next=el('next'),advance=next.onclick;
 next.onclick=()=>{if(finished&&level%3===0&&level<TOTAL_LEVELS)open(()=>advance());else advance()};
 })();
+
+// Load the optional regional pinball after the main game has initialised.
+{const regionalPinball=document.createElement('script');regionalPinball.src='assets/andalucia-pinball.js';document.head.append(regionalPinball)}
